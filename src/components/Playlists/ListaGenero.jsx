@@ -1,18 +1,44 @@
- import React from 'react';
+import React from 'react';
+import { useOutletContext } from 'react-router-dom';
 
-const generos = ["Rock", "Pop", "Samba", "Jazz", "Indie"];
+const generosPadrao = ['Todos', 'Sertanejo', 'Funk', 'Oasis'];
 
-export default function Generos() {
+export default function ListaGenero({ onSelectGenero }) {
+  const outletContext = useOutletContext();
+  const currentSearch = (outletContext?.searchTerm || '').trim().toLowerCase();
+
+  const handleSelect = (genero) => {
+    if (outletContext?.setSearchTerm) {
+      outletContext.setSearchTerm(genero === 'Todos' ? '' : genero);
+    }
+
+    if (onSelectGenero) {
+      onSelectGenero(genero);
+    }
+  };
+
   return (
-    <div className="flex flex-wrap gap-2 my-4">
-      {generos.map((genero) => (
-        <span
-          key={genero}
-          className="px-3 py-1 text-sm font-medium text-white bg-slate-700 rounded-full"
-        >
-          {genero}
-        </span>
-      ))}
+    <div className="flex items-center gap-2 my-2 overflow-x-auto no-scrollbar py-1">
+      {generosPadrao.map((genero) => {
+        const isSelected =
+          genero === 'Todos'
+            ? currentSearch === ''
+            : currentSearch === genero.toLowerCase();
+
+        return (
+          <button
+            key={genero}
+            onClick={() => handleSelect(genero)}
+            className={`px-4 py-1.5 text-xs font-bold rounded-full transition cursor-pointer shrink-0 select-none ${
+              isSelected
+                ? 'bg-white text-black hover:scale-105'
+                : 'bg-zinc-800 text-white hover:bg-zinc-700'
+            }`}
+          >
+            {genero}
+          </button>
+        );
+      })}
     </div>
   );
 }

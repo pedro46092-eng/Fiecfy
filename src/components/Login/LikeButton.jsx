@@ -2,11 +2,9 @@
  
  export default function LogoutButton() {
    const handleLogout = () => {
-     // 1. Limpa os dados de sessão do navegador
      localStorage.removeItem('token');
      localStorage.removeItem('user');
  
-     // 2. Redireciona para a tela de login
      window.location.href = '/login';
    };
  
